@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jelajahi Jaringan Komputer & Internet</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chosen Palette: Calm Sky (Blue/Slate/White) -->
+    <!-- Application Structure Plan: Struktur yang dirancang adalah SPA (Single Page Application) dengan navigasi samping (sidebar) yang tematik. Ini menggantikan struktur laporan linier. Pengguna dapat langsung melompat ke topik yang diminati (Konsep, Perangkat Keras, Internet, Dampak) daripada menggulir. Area konten utama akan diperbarui secara dinamis menggunakan JavaScript. Pendekatan ini dipilih untuk usabilitas, memungkinkan eksplorasi non-linier dan fokus pada topik tertentu, yang lebih baik untuk pembelajaran daripada dokumen statis. -->
+    <!-- Visualization & Content Choices: Karena laporan ini berbasis teks tanpa data kuantitatif, fokusnya adalah mengubah daftar dan konsep menjadi elemen interaktif. 1) Jenis Jaringan (LAN/MAN/WAN): HTML/CSS 'Kartu Interaktif' untuk perbandingan visual, di mana mengklik kartu akan memunculkan detailnya. 2) Perangkat Keras: Grid 'Flashcard' (HTML/JS) di mana mengklik nama perangkat akan memunculkan definisinya. 3) Cara Kerja Internet: Diagram alur proses sederhana yang dibuat dengan HTML/Tailwind, dengan info muncul saat di-hover, untuk memvisualisasikan alur (DNS -> IP -> TCP/IP). 4) Internet vs WWW: Perbandingan berdampingan (HTML/Flexbox) yang dapat di-toggle. Ini semua menghindari SVG/Mermaid dan menggunakan JS murni untuk interaktivitas, mendukung struktur aplikasi tematik. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        .page-content {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .nav-link.active {
+            background-color: #0c4a6e; /* bg-sky-900 */
+            border-left-width: 4px;
+            border-color: #7dd3fc; /* border-sky-300 */
+            font-weight: 600;
+        }
+        .interactive-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: all 0.2s ease;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800">
+    <div class="flex flex-col md:flex-row h-screen overflow-hidden">
+        
+        <!-- Sidebar Navigation -->
+        <nav id="sidebar" class="w-full md:w-64 bg-sky-800 text-sky-100 flex-shrink-0 p-4 md:overflow-y-auto">
+            <h1 class="text-2xl font-bold text-white mb-6 hidden md:block">Menu Navigasi</h1>
+            <div class="flex flex-row md:flex-col gap-2 md:gap-0">
+                <a href="#" class="nav-link p-3 rounded-lg flex items-center gap-3 transition-colors duration-200 hover:bg-sky-700 active" data-target="page-ringkasan">
+                    <span class="w-6 h-6">🏠</span> <!-- Ikon unicode sebagai pengganti SVG -->
+                    <span class="flex-1 text-center md:text-left">Ringkasan</span>
+                </a>
+                <a href="konsep.html" class="nav-link p-3 rounded-lg flex items-center gap-3 transition-colors duration-200 hover:bg-sky-700" data-target="page-konsep">
+                    <span class="w-6 h-6">📚</span>
+                    <span class="flex-1 text-center md:text-left">Konsep Dasar</span>
+                </a>
+                <a href="perangkat.html" class="nav-link p-3 rounded-lg flex items-center gap-3 transition-colors duration-200 hover:bg-sky-700" data-target="page-perangkat">
+                    <span class="w-6 h-6">💻</span>
+                    <span class="flex-1 text-center md:text-left">Perangkat Keras</span>
+                </a>
+                <a href="internet.html" class="nav-link p-3 rounded-lg flex items-center gap-3 transition-colors duration-200 hover:bg-sky-700" data-target="page-internet">
+                    <span class="w-6 h-6">🌐</span>
+                    <span class="flex-1 text-center md:text-left">Internet & WWW</span>
+                </a>
+                <a href="dampak.html" class="nav-link p-3 rounded-lg flex items-center gap-3 transition-colors duration-200 hover:bg-sky-700" data-target="page-dampak">
+                    <span class="w-6 h-6">✨</span>
+                    <span class="flex-1 text-center md:text-left">Manfaat & Dampak</span>
+                </a>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 overflow-y-auto p-6 md:p-10">
+            
+            <!-- Page: Ringkasan (Default) -->
+            <section id="page-ringkasan" class="page-content">
+                <h1 class="text-3xl md:text-4xl font-bold text-sky-800 mb-4">Selamat Datang!</h1>
+                <p class="text-lg text-slate-700 leading-relaxed">
+                    Selamat datang di aplikasi pembelajaran interaktif mengenai Jaringan Komputer dan Internet. Materi ini dirancang untuk memandu Anda memahami konsep-konsep kunci, mulai dari definisi paling dasar hingga cara kerja internet global. Gunakan menu di samping untuk menjelajahi setiap topik secara mendalam.
+                </p>
+                <div class="mt-8 p-6 bg-white rounded-xl shadow-lg border border-slate-200">
+                    <h2 class="text-2xl font-semibold text-sky-700 mb-3">Mulai Cepat</h2>
+                    <p class="mb-4">Pilih salah satu topik di bawah untuk langsung memulai:</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <button class="quick-nav-btn text-left p-4 bg-sky-50 hover:bg-sky-100 rounded-lg shadow-sm transition-colors" data-target="page-konsep">
+                            <h3 class="text-lg font-semibold text-sky-800">Apa itu Jaringan?</h3>
+                            <p class="text-sm text-slate-600">Pelajari definisi dan jenis-jenis jaringan.</p>
+                        </button>
+                        <button class="quick-nav-btn text-left p-4 bg-sky-50 hover:bg-sky-100 rounded-lg shadow-sm transition-colors" data-target="page-internet">
+                            <h3 class="text-lg font-semibold text-sky-800">Apa itu Internet?</h3>
+                            <p class="text-sm text-slate-600">Pahami cara kerja dan bedanya dengan WWW.</p>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Page: Konsep Dasar Jaringan -->
+            <section id="page-konsep" class="konsep">
+                <h1 class="text-3xl font-bold text-sky-800 mb-4">1. Konsep Dasar Jaringan</h1>
+                <p class="text-lg text-slate-700 mb-6">Bagian ini menjelaskan pilar-pilar dasar jaringan komputer. Anda akan mempelajari apa itu jaringan, tujuan utamanya, serta bagaimana jaringan diklasifikasikan berdasarkan jangkauan dan media yang digunakannya.</p>
+
+                <div class="bg-white p-6 rounded-xl shadow-lg mb-6">
+                    <h2 class="text-2xl font-semibold text-sky-700 mb-3">Apa Itu Jaringan Komputer?</h2>
+                    <p class="mb-4">*Jaringan komputer* adalah sekumpulan dua atau lebih komputer yang saling terhubung satu sama lain (baik menggunakan media kabel maupun nirkabel) dengan tujuan untuk berkomunikasi dan berbagi sumber daya.</p>
+                    <div class="flex flex-col md:flex-row gap-4">
+                        <div class="flex-1 p-4 bg-slate-50 rounded-lg border">
+                            <h3 class="font-semibold text-lg">Komunikasi</h3>
+                            <p>Memungkinkan pengguna untuk mengirim email, pesan instan, atau melakukan panggilan video.</p>
+                        </div>
+                        <div class="flex-1 p-4 bg-slate-50 rounded-lg border">
+                            <h3 class="font-semibold text-lg">Berbagi Sumber Daya</h3>
+                            <p>Memungkinkan pengguna untuk berbagi data (file), perangkat keras (printer), dan koneksi internet.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-lg mb-6">
+                    <h2 class="text-2xl font-semibold text-sky-700 mb-3">Interaktif: Jenis Jaringan (Jangkauan)</h2>
+                    <p class="mb-4">Klik setiap jenis jaringan di bawah untuk melihat detailnya.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="interactive-card bg-sky-50 p-4 rounded-lg shadow cursor-pointer text-center hover:bg-sky-100">
+                            <h3 class="text-2xl font-bold text-sky-800">LAN</h3>
+                            <p class="text-sm text-slate-500">(Local Area Network)</p>
+                            <div class="details hidden mt-3 text-left">
+                                <p><strong>Jangkauan:</strong> Area yang sangat terbatas (satu gedung, kampus).</p>
+                                <p><strong>Contoh:</strong> Jaringan di kantor, lab sekolah, Wi-Fi rumah.</p>
+                                <p><strong>Karakteristik:</strong> Kecepatan tinggi, milik pribadi.</p>
+                            </div>
+                        </div>
+                        <div class="interactive-card bg-sky-50 p-4 rounded-lg shadow cursor-pointer text-center hover:bg-sky-100">
+                            <h3 class="text-2xl font-bold text-sky-800">MAN</h3>
+                            <p class="text-sm text-slate-500">(Metropolitan Area Network)</p>
+                            <div class="details hidden mt-3 text-left">
+                                <p><strong>Jangkauan:</strong> Area yang lebih luas (satu kota).</p>
+                                <p><strong>Contoh:</strong> Jaringan antar kantor cabang bank di satu kota.</p>
+                                <p><strong>Karakteristik:</strong> Menggabungkan beberapa LAN.</p>
+                            </div>
+                        </div>
+                        <div class="interactive-card bg-sky-50 p-4 rounded-lg shadow cursor-pointer text-center hover:bg-sky-100">
+                            <h3 class="text-2xl font-bold text-sky-800">WAN</h3>
+                            <p class="text-sm text-slate-500">(Wide Area Network)</p>
+                            <div class="details hidden mt-3 text-left">
+                                <p><strong>Jangkauan:</strong> Sangat luas (antar kota, negara, benua).</p>
+                                <p><strong>Contoh:</strong> Internet adalah contoh WAN terbesar.</p>
+                                <p><strong>Karakteristik:</strong> Menghubungkan LAN dan MAN.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h2 class="text-2xl font-semibold text-sky-700 mb-3">Jenis Jaringan (Media Transmisi)</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-4 bg-slate-50 rounded-lg border">
+                            <h3 class="font-semibold text-lg">Jaringan Kabel (Wired)</h3>
+                            <p>Menggunakan kabel fisik untuk transmisi data.</p>
+                            <ul class="list-disc list-inside mt-2 ml-2 text-sm">
+                                <li>*UTP (Ethernet):* Umum untuk LAN.</li>
+                                <li>*Fiber Optik:* Kecepatan sangat tinggi, untuk jarak jauh.</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-lg border">
+                            <h3 class="font-semibold text-lg">Jaringan Nirkabel (Wireless)</h3>
+                            <p>Menggunakan gelombang radio untuk transmisi data.</p>
+                            <ul class="list-disc list-inside mt-2 ml-2 text-sm">
+                                <li>*Wi-Fi:* Paling umum untuk LAN nirkabel.</li>
+                                <li>*Bluetooth:* Untuk koneksi jarak sangat dekat.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Page: Perangkat Keras -->
+            <section id="page-perangkat" class="perangkat">
+                <h1 class="text-3xl font-bold text-sky-800 mb-4">2. Perangkat Keras Jaringan</h1>
+                <p class="text-lg text-slate-700 mb-6">Sebuah jaringan tidak dapat terbentuk tanpa perangkat keras. Di bagian ini, Anda dapat menjelajahi komponen-komponen fisik utama yang membangun jaringan. Klik setiap kartu untuk mempelajari fungsi spesifiknya.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <div class="interactive-card bg-white p-5 rounded-xl shadow-lg cursor-pointer hover:shadow-xl">
+                        <h3 class="text-xl font-semibold text-sky-700">NIC (Network Interface Card)</h3>
+                        <p class="text-sm text-slate-500 mb-2">(LAN Card)</p>
+                        <div class="details hidden mt-2 text-slate-600">
+                            <p>Kartu jaringan yang terpasang di setiap komputer agar bisa terhubung ke jaringan. Bisa berupa port Ethernet (kabel) atau modul Wi-Fi (nirkabel).</p>
+                        </div>
+                    </div>
+                    <div class="interactive-card bg-white p-5 rounded-xl shadow-lg cursor-pointer hover:shadow-xl">
+                        <h3 class="text-xl font-semibold text-sky-700">Router</h3>
+                        <p class="text-sm text-slate-500 mb-2">&nbsp;</p>
+                        <div class="details hidden mt-2 text-slate-600">
+                            <p>Perangkat yang "mengarahkan" lalu lintas data antar jaringan yang berbeda. Router di rumah Anda menghubungkan jaringan LAN (rumah) ke jaringan WAN (internet).</p>
+                        </div>
+                    </div>
+                    <div class="interactive-card bg-white p-5 rounded-xl shadow-lg cursor-pointer hover:shadow-xl">
+                        <h3 class="text-xl font-semibold text-sky-700">Switch</h3>
+                        <p class="text-sm text-slate-500 mb-2">&nbsp;</p>
+                        <div class="details hidden mt-2 text-slate-600">
+                            <p>Perangkat yang menghubungkan beberapa komputer dalam satu LAN. Switch lebih "pintar" dari Hub karena ia tahu ke komputer mana data spesifik harus dikirim.</p>
+                        </div>
+                    </div>
+                    <div class="interactive-card bg-white p-5 rounded-xl shadow-lg cursor-pointer hover:shadow-xl">
+                        <h3 class="text-xl font-semibold text-sky-700">Access Point (AP)</h3>
+                        <p class="text-sm text-slate-500 mb-2">&nbsp;</p>
+                        <div class="details hidden mt-2 text-slate-600">
+                            <p>Perangkat yang memancarkan sinyal Wi-Fi sehingga perangkat nirkabel bisa terhubung ke jaringan. Seringkali terintegrasi dalam "Router Wi-Fi".</p>
+                        </div>
+                    </div>
+                    <div class="interactive-card bg-white p-5 rounded-xl shadow-lg cursor-pointer hover:shadow-xl">
+                        <h3 class="text-xl font-semibold text-sky-700">Modem</h3>
+                        <p class="text-sm text-slate-500 mb-2">(Modulator-Demodulator)</p>
+                        <div class="details hidden mt-2 text-slate-600">
+                            <p>Perangkat yang mengubah sinyal digital dari komputer menjadi sinyal analog (dan sebaliknya) agar bisa dikirim melalui media tertentu (misal: kabel telepon).</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Page: Internet & WWW -->
+            <section id="page-internet" class="internet">
+                <h1 class="text-3xl font-bold text-sky-800 mb-4">3. Internet & WWW</h1>
+                <p class="text-lg text-slate-700 mb-6">Internet adalah jaringan komputer terbesar di dunia. Di sini kita akan membedah apa itu internet, bagaimana cara kerjanya secara sederhana, dan membedakannya dengan World Wide Web (WWW) yang sering kita gunakan.</p>
+
+                <div class="bg-white p-6 rounded-xl shadow-lg mb-6">
+                    <h2 class="text-2xl font-semibold text-sky-700 mb-3">Apa Itu Internet?</h2>
+                    <p class="mb-4">*Internet* (singkatan dari Interconnected Network) adalah sistem jaringan komputer global yang saling terhubung menggunakan standar protokol *TCP/IP. Singkatnya, **internet adalah "jaringan dari semua jaringan"*.</p>
+                    <p>Ia menghubungkan jutaan jaringan pribadi, publik, akademik, bisnis, dan pemerintah di seluruh dunia.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-lg mb-6">
+                    <h2 class="text-2xl font-semibold text-sky-700 mb-3">Interaktif: Cara Kerja Internet (Sederhana)</h2>
+                    <p class="mb-4">Arahkan kursor (atau ketuk) pada setiap langkah untuk melihat penjelasannya.</p>
+                    <div class="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0 md:space-x-4">
+                        <div class="flow-step text-center">
+                            <div class="p-4 bg-sky-100 rounded-lg shadow-sm w-48">
+                                <h4 class="font-semibold">1. Alamat IP</h4>
+                                <p class="text-sm text-slate-600">(Contoh: 172.217.14.228)</p>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-1 w-48">Setiap perangkat memiliki alamat unik.</p>
+                        </div>
+                        <span class="font-bold text-sky-600 text-2xl hidden md:block">→</span>
+                        <div class="flow-step text-center">
+                            <div class="p-4 bg-sky-100 rounded-lg shadow-sm w-48">
+                                <h4 class="font-semibold">2. DNS</h4>
+                                <p class="text-sm text-slate-600">(google.com → 172...)</p>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-1 w-48">"Buku telepon" internet, menerjemahkan nama.</p>
+                        </div>
+                        <span class="font-bold text-sky-600 text-2xl hidden md:block">→</span>
+                        <div class="flow-step text-center">
+                            <div class="p-4 bg-sky-100 rounded-lg shadow-sm w-48">
+                                <h4 class="font-semibold">3. Protokol (TCP/IP)</h4>
+                                <p class="text-sm text-slate-600">(Aturan Komunikasi)</p>
+                            </div>
+                            <p class="text-xs text-slate-500 mt-1 w-48">Mengatur data dipecah, dikirim, & diterima.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h2 class="text-2xl font-semibold text-sky-700 mb-3">Interaktif: Internet vs. World Wide Web (WWW)</h2>
+                    <p class="mb-4">Banyak orang menganggap keduanya sama, padahal berbeda. Klik tombol di bawah untuk melihat perbedaannya.</p>
+                    <button id="toggle-www" class="bg-sky-600 text-white px-5 py-2 rounded-lg hover:bg-sky-700 transition-colors">
+                        Tampilkan Perbandingan
+                    </button>
+                    <div id="comparison-www" class="hidden mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-4 bg-slate-50 rounded-lg border">
+                            <h3 class="font-semibold text-lg">Jaringan Nirkabel (Wireless)</h3>
+                            <p>Menggunakan gelombang radio untuk transmisi data.</p>
+                            <ul class="list-disc list-inside mt-2 ml-2 text-sm">
+                                <li>*Wi-Fi:* Paling umum untuk LAN nirkabel.</li>
+                                <li>*Bluetooth:* Untuk koneksi jarak sangat dekat.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
